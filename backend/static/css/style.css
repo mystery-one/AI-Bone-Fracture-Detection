@@ -1,0 +1,257 @@
+/* ----------------- RESET ----------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ----------------- BODY ----------------- */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ----------------- GLOBAL ----------------- */
+a {
+    color: #00d4ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a:hover {
+    color: #00ffd5;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ----------------- NAVBAR ----------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+}
+
+.navbar h1 {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.navbar .nav-links a {
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+/* ----------------- HERO ----------------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 80px 0;
+}
+
+.hero h2 {
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.hero p {
+    margin: 20px 0;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.hero button {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #00d4ff, #00ffd5);
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #000;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hero button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 255, 213, 0.3);
+}
+
+/* ----------------- GLASS CARD ----------------- */
+.glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* ----------------- FEATURES ----------------- */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 60px 0;
+}
+
+.feature-card {
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.feature-card h3 {
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* ----------------- HOW IT WORKS ----------------- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 60px 0;
+}
+
+.step {
+    position: relative;
+}
+
+.step span {
+    font-size: 36px;
+    font-weight: 700;
+    color: #00ffd5;
+}
+
+/* ----------------- FOOTER ----------------- */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+/* ----------------- ANIMATIONS ----------------- */
+.fade-in {
+    animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+/* ---------- AUTH PAGES ---------- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+}
+
+.auth-card {
+    width: 380px;
+    text-align: center;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #00d4ff, #00ffd5);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.switch {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* ---------- DASHBOARD ---------- */
+.upload-card {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.upload-card input {
+    margin: 20px 0;
+}
+
+.upload-card button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---------- RESULT ---------- */
+.result-card {
+    margin-top: 40px;
+}
+
+.result-image {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.success {
+    border-left: 5px solid #00ff88;
+}
+
+.danger {
+    border-left: 5px solid #ff4d4d;
+}
+
+.loading {
+    text-align: center;
+    font-size: 18px;
+}

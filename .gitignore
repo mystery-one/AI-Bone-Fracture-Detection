@@ -1,0 +1,10 @@
+# Virtual environments
+backend/venv/
+venv/
+
+# Python cache and bytecode
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store

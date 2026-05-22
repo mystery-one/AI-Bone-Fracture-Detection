@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | Bone Fracture AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container fade-in">
+
+    <!-- HEADER -->
+    <div class="navbar">
+        <h1>🦴 Fracture Analysis Dashboard</h1>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- UPLOAD CARD -->
+    <div class="glass upload-card">
+        <h2>📤 Upload Bone X-ray</h2>
+        <input type="file" id="imageInput">
+        <button onclick="predict()">Analyze Image</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="result-card"></div>
+
+</div>
+
+<script>
+async function predict() {
+    const file = document.getElementById("imageInput").files[0];
+    if (!file) return alert("Please upload an X-ray image");
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    document.getElementById("result").innerHTML =
+        `<div class="glass loading">🔄 Analyzing image...</div>`;
+
+    const res = await fetch("/predict", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await res.json();
+
+    let html = "";
+
+    if (!data.fracture) {
+        html = `
+        <div class="glass success">
+            ✅ <b>No Fracture Detected</b><br>
+            ${data.message}
+        </div>`;
+    } else {
+        html = `
+        <div class="glass danger">
+            <h3>⚠️ Fracture Detected</h3>
+            <p><b>Severity:</b> ${data.severity}</p>
+            <p><b>Depth:</b> ${data.depth_mm} mm</p>
+            <p><b>Confidence:</b> ${data.confidence}</p>
+            <img src="${data.gradcam_image}" class="result-image">
+        </div>`;
+    }
+
+    document.getElementById("result").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
